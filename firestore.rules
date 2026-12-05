@@ -1,0 +1,234 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'adityaduggiralaone.in@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'photoUrl', 'organization', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 500))
+        && (!('organization' in data) || (data.organization is string && data.organization.size() <= 120))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidVenture(data) {
+      return data.keys().hasAll(['ownerId', 'name', 'sector', 'status', 'monthlyBudget', 'monthlySpend', 'primaryModel', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'name', 'sector', 'status', 'monthlyBudget', 'monthlySpend', 'primaryModel', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.sector is string && data.sector.size() >= 1 && data.sector.size() <= 60
+        && data.status in ['active', 'paused', 'archived']
+        && data.monthlyBudget is number && data.monthlyBudget >= 0 && data.monthlyBudget <= 1000000000
+        && data.monthlySpend is number && data.monthlySpend >= 0 && data.monthlySpend <= 1000000000
+        && data.primaryModel is string && data.primaryModel.size() >= 1 && data.primaryModel.size() <= 60
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorkflow(data) {
+      return data.keys().hasAll(['ownerId', 'ventureId', 'ventureName', 'name', 'kind', 'schedule', 'status', 'runCount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'ventureId', 'ventureName', 'name', 'kind', 'schedule', 'status', 'runCount', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && isValidId(data.ownerId)
+        && data.ventureId is string && isValidId(data.ventureId)
+        && data.ventureName is string && data.ventureName.size() >= 1 && data.ventureName.size() <= 100
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.kind in ['app', 'agent', 'workflow']
+        && data.schedule is string && data.schedule.size() >= 1 && data.schedule.size() <= 60
+        && data.status in ['running', 'paused']
+        && data.runCount is number && data.runCount >= 0 && data.runCount <= 10000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPolicy(data, userId) {
+      return data.keys().hasAll(['ownerId', 'maskPersonalData', 'blockExternalEmail', 'requireApprovalAboveCap', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'maskPersonalData', 'blockExternalEmail', 'requireApprovalAboveCap', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.maskPersonalData is bool
+        && data.blockExternalEmail is bool
+        && data.requireApprovalAboveCap is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAuditEvent(data) {
+      return data.keys().hasAll(['ownerId', 'actorName', 'action', 'source', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'actorName', 'action', 'source', 'createdAt'])
+        && data.ownerId is string && isValidId(data.ownerId)
+        && data.actorName is string && data.actorName.size() >= 1 && data.actorName.size() <= 100
+        && data.action is string && data.action.size() >= 1 && data.action.size() <= 200
+        && data.source in ['Admin', 'In app', 'Workflow']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll(['ownerId', 'name', 'email', 'organization', 'ventureStage', 'message', 'status', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'name', 'email', 'organization', 'ventureStage', 'message', 'status', 'createdAt'])
+        && data.ownerId is string && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.organization is string && data.organization.size() >= 1 && data.organization.size() <= 120
+        && data.ventureStage is string && data.ventureStage.size() >= 1 && data.ventureStage.size() <= 80
+        && data.message is string && data.message.size() <= 1500
+        && data.status in ['new', 'reviewed']
+        && data.createdAt is timestamp;
+    }
+
+    // Admin registry (read-only for client; managed by console)
+    match /admins/{adminId} {
+      allow get: if isOwner(adminId) || isAdmin();
+      allow list, write: if false;
+    }
+
+    // Users collection (PII strictly isolated to owner/admin)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified() && isValidId(userId) && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(userId) && (isOwner(userId) || isAdmin())
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoUrl', 'organization', 'updatedAt']);
+      allow delete: if isAdmin();
+    }
+
+    // Organization Ventures
+    match /ventures/{ventureId} {
+      allow get: if isSignedIn() && isValidId(ventureId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() && isValidId(ventureId)
+        && isValidVenture(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(ventureId)
+        && isValidVenture(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().ownerId == request.auth.uid
+            && existing().status != 'archived'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'sector', 'status', 'monthlyBudget', 'monthlySpend', 'primaryModel', 'updatedAt'])
+          )
+        );
+      allow delete: if isVerified() && isValidId(ventureId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // Venture Workflows & Agents (Master Gate validates parent venture ownership)
+    match /workflows/{workflowId} {
+      allow get: if isSignedIn() && isValidId(workflowId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() && isValidId(workflowId)
+        && isValidWorkflow(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/ventures/$(incoming().ventureId))
+        && get(/databases/$(database)/documents/ventures/$(incoming().ventureId)).data.ownerId == request.auth.uid;
+      allow update: if isVerified() && isValidId(workflowId)
+        && isValidWorkflow(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().ventureId == existing().ventureId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().ownerId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'runCount', 'schedule', 'name', 'updatedAt'])
+          )
+        );
+      allow delete: if isVerified() && isValidId(workflowId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // Governance Policy Settings per user
+    match /policies/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified() && isValidId(userId) && isOwner(userId)
+        && isValidPolicy(incoming(), userId)
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(userId) && (isOwner(userId) || isAdmin())
+        && isValidPolicy(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['maskPersonalData', 'blockExternalEmail', 'requireApprovalAboveCap', 'updatedAt']);
+      allow delete: if isAdmin();
+    }
+
+    // Append-only Audit Logs
+    match /auditLogs/{logId} {
+      allow get: if isSignedIn() && isValidId(logId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() && isValidId(logId)
+        && isValidAuditEvent(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // Get in Touch Inquiries
+    match /inquiries/{inquiryId} {
+      allow get: if isSignedIn() && isValidId(inquiryId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() && isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isVerified() && isValidId(inquiryId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+  }
+}

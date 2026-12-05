@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle halftone dot texture for showcase and governance cards */
+.fabric-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+.fabric-weave {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%);
+  background-size: 8px 8px, 16px 16px;
+}
+
+/* Dotted canvas for workflow builder */
+.workflow-grid {
+  background-image: radial-gradient(#d4d4d8 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Marquee animation for "Every team builds what it needs most" */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee-slow {
+  animation: marquee-left 48s linear infinite;
+}
+
+.animate-marquee-tools {
+  animation: marquee-left 24s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-right 52s linear infinite;
+}
+
+.marquee-container:hover .animate-marquee-slow,
+.marquee-container:hover .animate-marquee-tools,
+.marquee-container:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes float-gentle-alt {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes ripple-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.88);
+    opacity: 0.48;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.04);
+    opacity: 0.22;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.88);
+    opacity: 0.48;
+  }
+}
+
+@keyframes dash-flow {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5.8s ease-in-out infinite;
+}
+
+.animate-float-gentle-alt {
+  animation: float-gentle-alt 6.4s ease-in-out infinite;
+}
+
+.animate-ripple-pulse {
+  animation: ripple-pulse 7.5s ease-in-out infinite;
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 7 9;
+  animation: dash-flow 1.4s linear infinite;
+}
+
+.animate-testimonials-ltr {
+  animation: marquee-right 64s linear infinite;
+}
+
+.marquee-container:hover .animate-testimonials-ltr {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-slow,
+  .animate-marquee-tools,
+  .animate-marquee-reverse,
+  .animate-testimonials-ltr,
+  .animate-float-gentle,
+  .animate-float-gentle-alt,
+  .animate-ripple-pulse,
+  .animate-dash-flow {
+    animation: none;
+  }
+}

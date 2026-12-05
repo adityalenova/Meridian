@@ -1,0 +1,6 @@
+{
+  "name": "Meridian",
+  "description": "The AI operating system organization ventures run on. Your software, shaped by your teams, governed by your policies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
