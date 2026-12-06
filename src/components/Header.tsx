@@ -26,21 +26,21 @@ export function Header({
   const effectiveTheme: HeaderTheme = isSubPage ? 'light' : theme;
 
   const containerClasses: Record<HeaderTheme, string> = {
-    hero: 'bg-white/95 backdrop-blur-md text-[#111111] border-b border-black/[0.06]',
+    hero: 'bg-[#247be5]/85 backdrop-blur-md text-white border-b border-white/[0.10]',
     light: 'bg-white/95 backdrop-blur-md text-[#111111] border-b border-black/[0.06]',
     sand: 'bg-[#efe4d8]/95 backdrop-blur-md text-[#1c1917] border-b border-black/[0.06]',
     dark: 'bg-[#050505]/95 backdrop-blur-md text-white border-b border-white/[0.08]',
   };
 
   const buttonClasses: Record<HeaderTheme, string> = {
-    hero: 'bg-[#111111] text-white hover:bg-[#262626]',
-    light: 'bg-[#111111] text-white hover:bg-[#262626]',
-    sand: 'bg-[#111111] text-white hover:bg-[#262626]',
-    dark: 'bg-white text-[#111111] hover:bg-neutral-200',
+    hero: 'bg-white text-[#141414] hover:bg-white/90 rounded-full shadow-[0_6px_18px_rgba(9,32,78,0.16)]',
+    light: 'bg-[#111111] text-white hover:bg-[#262626] rounded-xl',
+    sand: 'bg-[#111111] text-white hover:bg-[#262626] rounded-xl',
+    dark: 'bg-white text-[#111111] hover:bg-neutral-200 rounded-xl',
   };
 
   const linkClasses: Record<HeaderTheme, string> = {
-    hero: 'text-[#525252] hover:text-[#111111]',
+    hero: 'text-white/85 hover:text-white',
     light: 'text-[#525252] hover:text-[#111111]',
     sand: 'text-[#44403c] hover:text-[#1c1917]',
     dark: 'text-neutral-400 hover:text-white',

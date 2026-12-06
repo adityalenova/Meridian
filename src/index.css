@@ -120,6 +120,84 @@
   }
 }
 
+@keyframes wind-drift {
+  0%, 100% {
+    transform: translate3d(-18px, 0px, 0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(22px, -6px, 0);
+    opacity: 0.95;
+  }
+}
+
+@keyframes wind-drift-reverse {
+  0%, 100% {
+    transform: translate3d(18px, 4px, 0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate3d(-20px, -4px, 0);
+    opacity: 0.88;
+  }
+}
+
+@keyframes sun-breathe {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.58;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes mote-rise {
+  0% {
+    transform: translate3d(0px, 12px, 0) scale(0.8);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.75;
+  }
+  75% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(18px, -42px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes bird-glide {
+  0% {
+    transform: translate3d(-80px, 12px, 0) scale(0.92);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(220px, -24px, 0) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .animate-float-gentle {
   animation: float-gentle 5.8s ease-in-out infinite;
 }
@@ -137,11 +215,40 @@
   animation: dash-flow 1.4s linear infinite;
 }
 
+.animate-wind-drift {
+  animation: wind-drift 13s ease-in-out infinite;
+}
+
+.animate-wind-drift-reverse {
+  animation: wind-drift-reverse 16s ease-in-out infinite;
+}
+
+.animate-sun-breathe {
+  animation: sun-breathe 9s ease-in-out infinite;
+}
+
+.animate-mote-rise {
+  animation: mote-rise 7.5s ease-in-out infinite;
+}
+
+.animate-bird-glide {
+  animation: bird-glide 20s linear infinite;
+}
+
+.animate-hero-enter {
+  animation: hero-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .animate-testimonials-ltr {
   animation: marquee-right 64s linear infinite;
 }
 
-.marquee-container:hover .animate-testimonials-ltr {
+.animate-brand-marquee {
+  animation: marquee-left 36s linear infinite;
+}
+
+.marquee-container:hover .animate-testimonials-ltr,
+.marquee-container:hover .animate-brand-marquee {
   animation-play-state: paused;
 }
 
@@ -150,10 +257,17 @@
   .animate-marquee-tools,
   .animate-marquee-reverse,
   .animate-testimonials-ltr,
+  .animate-brand-marquee,
   .animate-float-gentle,
   .animate-float-gentle-alt,
   .animate-ripple-pulse,
-  .animate-dash-flow {
+  .animate-dash-flow,
+  .animate-wind-drift,
+  .animate-wind-drift-reverse,
+  .animate-sun-breathe,
+  .animate-mote-rise,
+  .animate-bird-glide,
+  .animate-hero-enter {
     animation: none;
   }
 }

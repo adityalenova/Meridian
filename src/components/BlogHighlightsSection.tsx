@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { BLOG_ARTICLES, type BlogArticle } from '../data/communityData';
+import { BlogCoverArt } from './BlogCoverArt';
 
 interface BlogHighlightsSectionProps {
   onOpenArticle: (articleId: string) => void;
@@ -37,7 +38,7 @@ export function BlogHighlightsSection({
           </button>
         </div>
 
-        {/* 3 Clean Editorial Highlight Cards with Cover Imagery */}
+        {/* 3 Clean Editorial Highlight Cards with Website-Style SaaS Cover Artwork */}
         <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
           {highlights.map((post) => (
             <article
@@ -48,14 +49,12 @@ export function BlogHighlightsSection({
                 <button
                   type="button"
                   onClick={() => onOpenArticle(post.id)}
-                  className="block w-full aspect-[16/9] overflow-hidden bg-gradient-to-br from-neutral-200 to-neutral-300 cursor-pointer focus-visible:outline-none"
+                  className="block w-full aspect-[16/9] overflow-hidden cursor-pointer focus-visible:outline-none text-left"
                   aria-label={`Read ${post.title}`}
                 >
-                  <img
-                    src={post.coverImage}
-                    alt={post.coverAlt}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  <BlogCoverArt
+                    articleId={post.id}
+                    className="transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </button>
 

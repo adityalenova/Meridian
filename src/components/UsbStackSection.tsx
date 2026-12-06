@@ -1,6 +1,15 @@
 import { useState, type ReactNode } from 'react';
-import { CheckCircle2, Cpu, Globe, ShieldCheck, Webhook } from 'lucide-react';
-import { MeridianMark } from './BrandMark';
+import { CheckCircle2, Globe, ShieldCheck, Webhook } from 'lucide-react';
+import {
+  AsanaIcon,
+  GitHubIcon,
+  LinearIcon,
+  MeridianMark,
+  SlackIcon,
+  SnowflakeIcon,
+  StripeIcon,
+} from './BrandMark';
+import { ClaudeIcon, GeminiIcon } from './AiToolIcons';
 
 type ProtocolModeId = 'mcp' | 'http' | 'native';
 
@@ -71,20 +80,13 @@ const LEFT_SOURCES: EndpointNode[] = [
     id: 'claude',
     name: 'Claude & IDEs',
     sublabel: 'Coding & reasoning agents',
-    icon: <Cpu className="w-4 h-4 text-[#d97757]" />,
+    icon: <ClaudeIcon className="w-4 h-4" />,
   },
   {
     id: 'gemini',
     name: 'Gemini Models',
     sublabel: 'Multimodal & workflow engine',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
-        <path
-          d="M12 3.5c.8 4.4 4.1 7.7 8.5 8.5-4.4.8-7.7 4.1-8.5 8.5-.8-4.4-4.1-7.7-8.5-8.5 4.4-.8 7.7-4.1 8.5-8.5z"
-          fill="#6366f1"
-        />
-      </svg>
-    ),
+    icon: <GeminiIcon className="w-4 h-4" />,
   },
   {
     id: 'apps',
@@ -99,73 +101,37 @@ const RIGHT_TARGETS: EndpointNode[] = [
     id: 'snowflake',
     name: 'Snowflake',
     sublabel: 'Read-only SQL',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
-        <path
-          d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"
-          stroke="#29B5E8"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-      </svg>
-    ),
+    icon: <SnowflakeIcon className="w-4 h-4" />,
   },
   {
     id: 'stripe',
     name: 'Stripe',
     sublabel: 'Billing & disputes',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
-        <rect x="3" y="4" width="18" height="16" rx="4" fill="#635BFF" />
-        <path d="M12 8.5v7M9.5 11.5h5" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
-      </svg>
-    ),
+    icon: <StripeIcon className="w-4 h-4" />,
   },
   {
     id: 'linear',
     name: 'Linear',
     sublabel: 'Issue triage',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
-        <circle cx="12" cy="12" r="8" fill="#5E6AD2" opacity="0.2" />
-        <path d="M7 16l9-9M9 18l9-9" stroke="#5E6AD2" strokeWidth="2" strokeLinecap="round" />
-      </svg>
-    ),
+    icon: <LinearIcon className="w-4 h-4" />,
   },
   {
     id: 'slack',
     name: 'Slack',
     sublabel: 'Approval threads',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
-        <circle cx="8" cy="8" r="2.2" fill="#E01E5A" />
-        <circle cx="16" cy="8" r="2.2" fill="#36C5F0" />
-        <circle cx="8" cy="16" r="2.2" fill="#2EB67D" />
-        <circle cx="16" cy="16" r="2.2" fill="#ECB22E" />
-      </svg>
-    ),
+    icon: <SlackIcon className="w-4 h-4" />,
   },
   {
     id: 'github',
     name: 'GitHub',
     sublabel: 'Deploy webhooks',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-4 h-4 fill-[#141414]" aria-hidden="true">
-        <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.36-1.34-3.36-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z" />
-      </svg>
-    ),
+    icon: <GitHubIcon className="w-4 h-4" />,
   },
   {
     id: 'asana',
     name: 'Asana',
     sublabel: 'Ops milestones',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
-        <circle cx="12" cy="7.5" r="2.8" fill="#F06A6A" />
-        <circle cx="7.5" cy="15.5" r="2.8" fill="#F06A6A" />
-        <circle cx="16.5" cy="15.5" r="2.8" fill="#F06A6A" />
-      </svg>
-    ),
+    icon: <AsanaIcon className="w-4 h-4" />,
   },
 ];
 

@@ -20,6 +20,7 @@ import {
   type CommunityQuery,
   type ForumThread,
 } from '../data/communityData';
+import { BlogCoverArt } from '../components/BlogCoverArt';
 
 export type CommunitySubPage = 'blog' | 'forum' | 'queries';
 
@@ -296,14 +297,12 @@ export function CommunityPage({
                   <button
                     type="button"
                     onClick={() => onSelectArticle(post.id)}
-                    className="block w-full aspect-[16/9] overflow-hidden bg-gradient-to-br from-neutral-200 to-neutral-300 cursor-pointer"
+                    className="block w-full aspect-[16/9] overflow-hidden cursor-pointer text-left"
                     aria-label={`Read ${post.title}`}
                   >
-                    <img
-                      src={post.coverImage}
-                      alt={post.coverAlt}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    <BlogCoverArt
+                      articleId={post.id}
+                      className="transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </button>
 
@@ -392,13 +391,8 @@ export function CommunityPage({
               </div>
             </div>
 
-            <div className="mt-7 rounded-2xl overflow-hidden aspect-[16/9] bg-gradient-to-br from-neutral-200 to-neutral-300">
-              <img
-                src={activeArticle.coverImage}
-                alt={activeArticle.coverAlt}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
-              />
+            <div className="mt-7 rounded-2xl overflow-hidden aspect-[16/9]">
+              <BlogCoverArt articleId={activeArticle.id} />
             </div>
 
             <div className="mt-7 space-y-5 text-[16px] leading-[1.75] text-[#262626]">
