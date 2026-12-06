@@ -122,67 +122,84 @@
 
 @keyframes wind-drift {
   0%, 100% {
-    transform: translate3d(-18px, 0px, 0);
-    opacity: 0.72;
+    transform: translate3d(-48px, 6px, 0);
+    opacity: 0.58;
   }
   50% {
-    transform: translate3d(22px, -6px, 0);
-    opacity: 0.95;
+    transform: translate3d(52px, -8px, 0);
+    opacity: 0.98;
   }
 }
 
 @keyframes wind-drift-reverse {
   0%, 100% {
-    transform: translate3d(18px, 4px, 0);
-    opacity: 0.6;
+    transform: translate3d(46px, 6px, 0);
+    opacity: 0.52;
   }
   50% {
-    transform: translate3d(-20px, -4px, 0);
-    opacity: 0.88;
+    transform: translate3d(-44px, -6px, 0);
+    opacity: 0.92;
+  }
+}
+
+@keyframes breeze-stroke {
+  0% {
+    stroke-dashoffset: 320;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    stroke-dashoffset: -320;
+    opacity: 0;
   }
 }
 
 @keyframes sun-breathe {
   0%, 100% {
     opacity: 0.35;
-    transform: scale(0.98);
+    transform: scale(0.96);
   }
   50% {
-    opacity: 0.58;
-    transform: scale(1.04);
+    opacity: 0.65;
+    transform: scale(1.06);
   }
 }
 
 @keyframes mote-rise {
   0% {
-    transform: translate3d(0px, 12px, 0) scale(0.8);
+    transform: translate3d(0px, 16px, 0) scale(0.75);
     opacity: 0;
   }
   25% {
-    opacity: 0.75;
+    opacity: 0.85;
   }
   75% {
-    opacity: 0.65;
+    opacity: 0.72;
   }
   100% {
-    transform: translate3d(18px, -42px, 0) scale(1.1);
+    transform: translate3d(26px, -64px, 0) scale(1.15);
     opacity: 0;
   }
 }
 
 @keyframes bird-glide {
   0% {
-    transform: translate3d(-80px, 12px, 0) scale(0.92);
+    transform: translate3d(-120px, 18px, 0) scale(0.9);
     opacity: 0;
   }
   15% {
-    opacity: 0.55;
+    opacity: 0.72;
   }
   85% {
-    opacity: 0.5;
+    opacity: 0.65;
   }
   100% {
-    transform: translate3d(220px, -24px, 0) scale(1.05);
+    transform: translate3d(280px, -34px, 0) scale(1.06);
     opacity: 0;
   }
 }
@@ -216,23 +233,28 @@
 }
 
 .animate-wind-drift {
-  animation: wind-drift 13s ease-in-out infinite;
+  animation: wind-drift 9.5s ease-in-out infinite;
 }
 
 .animate-wind-drift-reverse {
-  animation: wind-drift-reverse 16s ease-in-out infinite;
+  animation: wind-drift-reverse 11.5s ease-in-out infinite;
+}
+
+.animate-breeze-stroke {
+  stroke-dasharray: 180 420;
+  animation: breeze-stroke 8s linear infinite;
 }
 
 .animate-sun-breathe {
-  animation: sun-breathe 9s ease-in-out infinite;
+  animation: sun-breathe 7s ease-in-out infinite;
 }
 
 .animate-mote-rise {
-  animation: mote-rise 7.5s ease-in-out infinite;
+  animation: mote-rise 6.5s ease-in-out infinite;
 }
 
 .animate-bird-glide {
-  animation: bird-glide 20s linear infinite;
+  animation: bird-glide 15s linear infinite;
 }
 
 .animate-hero-enter {
@@ -264,6 +286,7 @@
   .animate-dash-flow,
   .animate-wind-drift,
   .animate-wind-drift-reverse,
+  .animate-breeze-stroke,
   .animate-sun-breathe,
   .animate-mote-rise,
   .animate-bird-glide,

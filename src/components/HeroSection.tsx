@@ -168,12 +168,14 @@ const OFFICIAL_PARTNER_LOGOS = [
 ];
 
 const SKY_MOTES = [
-  { left: '14%', bottom: '28%', delay: '0s', duration: '7.4s' },
-  { left: '26%', bottom: '22%', delay: '1.8s', duration: '8.2s' },
-  { left: '38%', bottom: '32%', delay: '3.4s', duration: '6.9s' },
-  { left: '61%', bottom: '30%', delay: '1.1s', duration: '7.8s' },
-  { left: '74%', bottom: '24%', delay: '2.7s', duration: '8.5s' },
-  { left: '86%', bottom: '29%', delay: '4.2s', duration: '7.1s' },
+  { left: '8%', bottom: '24%', delay: '0s', duration: '6.2s', size: 'w-2 h-2' },
+  { left: '16%', bottom: '32%', delay: '1.1s', duration: '7.1s', size: 'w-1.5 h-1.5' },
+  { left: '24%', bottom: '20%', delay: '2.3s', duration: '6.8s', size: 'w-2 h-2' },
+  { left: '33%', bottom: '29%', delay: '0.6s', duration: '7.5s', size: 'w-1.5 h-1.5' },
+  { left: '64%', bottom: '28%', delay: '1.7s', duration: '6.9s', size: 'w-2 h-2' },
+  { left: '72%', bottom: '21%', delay: '3.1s', duration: '7.6s', size: 'w-1.5 h-1.5' },
+  { left: '81%', bottom: '30%', delay: '0.9s', duration: '6.4s', size: 'w-2 h-2' },
+  { left: '90%', bottom: '25%', delay: '2.6s', duration: '7.2s', size: 'w-1.5 h-1.5' },
 ];
 
 export function HeroSection({
@@ -243,27 +245,58 @@ export function HeroSection({
           }}
         />
 
-        {/* Subtle animated cel wind-ribbon shimmer streams */}
+        {/* Animated cel wind-ribbon streams, breeze streaks & gliding birds */}
         <svg
           viewBox="0 0 1440 520"
           preserveAspectRatio="none"
-          className="absolute inset-x-0 top-12 w-full h-[65%] opacity-55"
+          className="absolute inset-x-0 top-10 w-full h-[68%] opacity-75"
         >
           <path
-            d="M-80 210 C 260 175, 580 315, 960 265 C 1180 235, 1340 135, 1520 55 L 1520 82 C 1330 170, 1140 275, 930 295 C 550 330, 230 215, -80 238 Z"
-            fill="rgba(255,255,255,0.22)"
+            d="M-100 205 C 250 170, 580 315, 960 262 C 1180 232, 1340 135, 1540 50 L 1540 84 C 1330 175, 1140 278, 930 298 C 550 332, 230 212, -100 236 Z"
+            fill="rgba(255,255,255,0.24)"
             className="animate-wind-drift"
           />
           <path
-            d="M-60 295 C 240 270, 560 365, 940 340 C 1160 325, 1340 245, 1500 175 L 1500 198 C 1320 275, 1130 355, 900 368 C 520 390, 210 305, -60 322 Z"
-            fill="rgba(255,255,255,0.16)"
+            d="M-80 295 C 240 270, 560 368, 940 342 C 1160 326, 1340 245, 1520 172 L 1520 202 C 1320 278, 1130 358, 900 372 C 520 392, 210 305, -80 326 Z"
+            fill="rgba(255,255,255,0.18)"
             className="animate-wind-drift-reverse"
           />
 
-          {/* Two tiny graceful distant birds gliding across the upper right sky */}
-          <g className="animate-bird-glide" stroke="rgba(255,255,255,0.68)" strokeWidth="1.6" fill="none" strokeLinecap="round">
-            <path d="M 960 112 Q 966 106, 972 112 Q 978 106, 984 112" />
-            <path d="M 998 128 Q 1003 123, 1008 128 Q 1013 123, 1018 128" />
+          {/* Flowing animated air-current streaks gliding smoothly across sky */}
+          <path
+            d="M -60 225 C 280 190, 620 310, 1020 250 C 1220 220, 1360 150, 1500 85"
+            fill="none"
+            stroke="rgba(255,255,255,0.45)"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            className="animate-breeze-stroke"
+          />
+          <path
+            d="M -40 315 C 320 295, 650 375, 1060 325 C 1240 302, 1380 230, 1510 175"
+            fill="none"
+            stroke="rgba(255,255,255,0.38)"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            style={{ animationDelay: '-4s' }}
+            className="animate-breeze-stroke"
+          />
+
+          {/* Graceful distant birds gliding across left and right sky */}
+          <g className="animate-bird-glide" stroke="rgba(255,255,255,0.8)" strokeWidth="1.8" fill="none" strokeLinecap="round">
+            <path d="M 960 108 Q 966 101, 973 108 Q 980 101, 986 108" />
+            <path d="M 998 124 Q 1003 119, 1009 124 Q 1015 119, 1020 124" />
+            <path d="M 940 132 Q 944 128, 949 132 Q 954 128, 958 132" />
+          </g>
+          <g
+            style={{ animationDelay: '-7s' }}
+            className="animate-bird-glide"
+            stroke="rgba(255,255,255,0.68)"
+            strokeWidth="1.6"
+            fill="none"
+            strokeLinecap="round"
+          >
+            <path d="M 220 138 Q 226 132, 232 138 Q 238 132, 244 138" />
+            <path d="M 255 152 Q 260 147, 265 152 Q 270 147, 275 152" />
           </g>
         </svg>
 
@@ -277,7 +310,7 @@ export function HeroSection({
               animationDelay: mote.delay,
               animationDuration: mote.duration,
             }}
-            className="animate-mote-rise absolute w-1.5 h-1.5 rounded-full bg-white/75 shadow-[0_0_8px_rgba(255,255,255,0.8)]"
+            className={`animate-mote-rise absolute rounded-full bg-white/85 shadow-[0_0_10px_rgba(255,255,255,0.9)] ${mote.size}`}
           />
         ))}
       </div>
@@ -404,18 +437,17 @@ export function HeroSection({
       {/* Breathing Sky & Arch Spacer */}
       <div className="h-[230px] sm:h-[300px] pointer-events-none" aria-hidden="true" />
 
-      {/* Moving Official Brand Logos Marquee Panel along Bottom Horizon */}
-      <div className="relative z-10 bg-gradient-to-t from-[#09211c]/88 via-[#0e2d26]/52 to-transparent pt-14 pb-6 marquee-container">
+      {/* Moving Official Brand Logos Marquee Panel tucked softly along the bottom edge */}
+      <div className="relative z-10 bg-gradient-to-t from-[#081f1a]/55 via-[#0c2922]/22 to-transparent pt-7 pb-4 marquee-container">
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-24 bg-gradient-to-r from-[#09211c]/75 to-transparent z-10"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-24 bg-gradient-to-l from-[#09211c]/75 to-transparent z-10"
-          aria-hidden="true"
-        />
-
-        <div className="overflow-hidden">
+          className="overflow-hidden"
+          style={{
+            maskImage:
+              'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
+            WebkitMaskImage:
+              'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
+          }}
+        >
           <div className="flex items-center gap-12 sm:gap-16 w-max animate-brand-marquee px-6">
             {[...OFFICIAL_PARTNER_LOGOS, ...OFFICIAL_PARTNER_LOGOS].map((brand, idx) => (
               <a
@@ -425,7 +457,7 @@ export function HeroSection({
                   e.preventDefault();
                   document.getElementById('connectors')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex items-center gap-2.5 text-white/85 hover:text-white transition-all hover:scale-105 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2.5 text-white/90 hover:text-white transition-all hover:scale-105 whitespace-nowrap shrink-0 [filter:drop-shadow(0_1px_4px_rgba(4,20,14,0.45))]"
                 title={`${brand.name} connector`}
               >
                 {brand.mark}

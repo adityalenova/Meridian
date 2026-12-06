@@ -1,40 +1,57 @@
-import type { SVGProps } from 'react';
+import { useId, type SVGProps } from 'react';
 
-export function MeridianMark({ className = 'w-6 h-6', ...props }: SVGProps<SVGSVGElement>) {
+export function MeridianMark({ className = 'w-7 h-6', ...props }: SVGProps<SVGSVGElement>) {
+  const uid = useId().replace(/:/g, '');
+  const maskId = `meridian-cloud-mask-${uid}`;
+  const clipId = `meridian-cloud-clip-${uid}`;
+  const shadeId = `meridian-cloud-shade-${uid}`;
+
   return (
     <svg
-      viewBox="0 0 32 32"
+      viewBox="0 0 36 32"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
       {...props}
     >
-      {/* Left ascending wing */}
-      <path
-        d="M4.5 24.8V9.2C4.5 6.9 7.3 5.9 8.8 7.6L14.7 14.3V20.4L9.3 14.3V24.8C9.3 25.46 8.76 26 8.1 26H5.7C5.04 26 4.5 25.46 4.5 24.8Z"
-        fill="currentColor"
-      />
-      {/* Right ascending wing */}
-      <path
-        d="M27.5 24.8V9.2C27.5 6.9 24.7 5.9 23.2 7.6L17.3 14.3V20.4L22.7 14.3V24.8C22.7 25.46 23.24 26 23.9 26H26.3C26.96 26 27.5 25.46 27.5 24.8Z"
-        fill="currentColor"
-      />
-      {/* Meridian zenith node */}
-      <circle cx="16" cy="7.5" r="2.45" fill="currentColor" />
-      {/* Central compass keystone */}
-      <path
-        d="M16 18.8L18.35 22.4L16 26L13.65 22.4L16 18.8Z"
-        fill="currentColor"
-        fillOpacity="0.82"
-      />
+      <defs>
+        <mask id={maskId}>
+          {/* 5-lobe asymmetric fluffy cloud silhouette matching reference */}
+          <circle cx="17.1" cy="10.7" r="6.7" fill="#ffffff" />
+          <circle cx="25.3" cy="14.2" r="5.5" fill="#ffffff" />
+          <circle cx="22.1" cy="20.9" r="4.8" fill="#ffffff" />
+          <circle cx="14.0" cy="21.0" r="5.3" fill="#ffffff" />
+          <circle cx="9.6" cy="15.7" r="5.4" fill="#ffffff" />
+          <circle cx="17.8" cy="16.4" r="6.8" fill="#ffffff" />
+
+          {/* Crisp vertical pill cutouts centered in the cloud */}
+          <rect x="13.8" y="12.6" width="2.75" height="5.6" rx="1.375" fill="#000000" />
+          <rect x="19.1" y="12.6" width="2.75" height="5.6" rx="1.375" fill="#000000" />
+        </mask>
+
+        <clipPath id={clipId}>
+          <rect x="0" y="0" width="36" height="32" />
+        </clipPath>
+
+        <linearGradient id={shadeId} x1="8" y1="5" x2="27" y2="27" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.22" />
+          <stop offset="55%" stopColor="#ffffff" stopOpacity="0.02" />
+          <stop offset="100%" stopColor="#0f172a" stopOpacity="0.16" />
+        </linearGradient>
+      </defs>
+
+      <g mask={`url(#${maskId})`} clipPath={`url(#${clipId})`}>
+        <rect x="0" y="0" width="36" height="32" fill="currentColor" />
+        <rect x="0" y="0" width="36" height="32" fill={`url(#${shadeId})`} />
+      </g>
     </svg>
   );
 }
 
 export function BrandLogo({
   className = '',
-  markClassName = 'w-6 h-6',
+  markClassName = 'w-7 h-6',
   textClassName = 'text-[21px] font-semibold tracking-[-0.03em]',
 }: {
   className?: string;
@@ -42,7 +59,7 @@ export function BrandLogo({
   textClassName?: string;
 }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 ${className}`}>
+    <span className={`inline-flex items-center gap-2 whitespace-nowrap shrink-0 ${className}`}>
       <MeridianMark className={markClassName} />
       <span className={textClassName} style={{ fontFamily: 'var(--font-display)' }}>
         meridian

@@ -50,7 +50,7 @@ export function Header({
     <header
       className={`sticky top-0 z-40 transition-colors duration-200 ${containerClasses[effectiveTheme]}`}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-[68px] flex items-center justify-between gap-8">
         <a
           href="/"
           onClick={(e) => {
@@ -60,7 +60,14 @@ export function Header({
           className="whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-current rounded-md"
           aria-label="Meridian home"
         >
-          <BrandLogo />
+          <BrandLogo
+            markClassName={`w-8 h-8 sm:w-9 sm:h-9 ${
+              effectiveTheme === 'light' || effectiveTheme === 'sand'
+                ? 'text-[#247be5]'
+                : 'text-white'
+            }`}
+            textClassName="text-[24px] sm:text-[26px] font-semibold tracking-[-0.03em]"
+          />
         </a>
 
         <nav
